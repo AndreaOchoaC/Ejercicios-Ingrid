@@ -1,0 +1,64 @@
+<Heading>:
+    font_size: "30sp"
+    bold: True
+    color: theme.TEXT
+    text_size: self.width, None
+    size_hint_y: None
+    height: dp(44)
+
+<Title>:
+    font_size: "22sp"
+    bold: True
+    color: theme.TEXT
+    text_size: self.width, None
+    size_hint_y: None
+    height: dp(36)
+
+<Body>:
+    color: theme.TEXT_2
+    text_size: self.width, None
+    size_hint_y: None
+    height: self.texture_size[1]
+
+<Caption>:
+    font_size: "12sp"
+    bold: True
+    color: theme.MUTED
+    text_size: self.width, None
+    size_hint_y: None
+    height: dp(24)
+
+<Card>:
+    orientation: "vertical"
+    padding: dp(16)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: root.bg
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(root.radius)]
+
+<PillButton>:
+    text_size: self.size
+    halign: "center"
+    valign: "middle"
+    bold: True
+    canvas.before:
+        Color:
+            rgba: root.accent if root.kind == "primary" else theme.SURFACE_HI
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(26)]
+
+<Swatch>:
+    size_hint: None, None
+    size: dp(44), dp(44)
+    canvas:
+        Color:
+            rgba: root.value
+        Ellipse:
+            pos: self.pos
+            size: self.size
