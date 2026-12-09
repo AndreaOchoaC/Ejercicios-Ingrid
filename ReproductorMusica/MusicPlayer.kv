@@ -1,0 +1,17 @@
+# Reproductor de música en Kivy
+# Diseño de interfaz 
+
+<Inicio@BoxLayout>:
+    orientation : 'vertical'
+    spacing : 20
+    padding : 10
+
+    Label:
+        text: "Videos:\n" + str(int(root.num_videos))
+        color: root.col_fondo
+    Label:
+        text: "Canciones:\n" + str(int(root.num_canciones))
+        color: root.col_texto
+    Label:
+        text: "Albumes:\n" + str(int(root.num_albumes))
+        color: root.col_acento

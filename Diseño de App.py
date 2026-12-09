@@ -42,7 +42,7 @@ class TemplateApp(BoxLayout):
 
     def add(self, amount):
         """Suma (o resta) al contador y guarda el resultado para la próxima vez."""
-        self.count = max(0, self.count + amount)
+        self.count = max(0, +self.count + amount)
         app = App.get_running_app()
         app.save("count", self.count)
         if self.count and self.count % 10 == 0:
