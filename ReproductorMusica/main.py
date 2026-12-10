@@ -14,6 +14,26 @@ TEMA_VERDE = ["#062806", "#0E5C0E", "#5DC55D"]
 TEMA_AZUL = ["#0C073C", "#2D3770", "#7876E7"]
 TEMA_ROJO = ["#280612", "#5C0E20", "#C6335D"]
 
+# Layout creado "a mano" en Python (sin usar .kv)
+class MyBL(BoxLayout):
+    def __init__(self, tema=TEMA_AZUL, **kwargs):
+        super().__init__(**kwargs)
+
+        self.orientation = "vertical"
+        self.padding = 20
+        self.spacing = 10
+
+        col_fondo = tema[0]
+        col_texto = tema[1]
+        col_acento = tema[2]
+
+        label1 = Label(text="Mi etiqueta", color=col_texto)
+        boton1 = Button(text="Botón", color=col_texto, background_color=col_fondo)
+        self.add_widget(label1)
+        self.add_widget(boton1)
+
+# Layouts creados con KVLanguage
+
 class DarkBL(BoxLayout):
     tema = ListProperty(TEMA_AZUL)
     col_fondo = StringProperty(TEMA_AZUL[0])
@@ -31,23 +51,6 @@ class DarkBL(BoxLayout):
             col_acento=tema[2],
             **kwargs
         )
-
-class MyBL(BoxLayout):
-    def __init__(self, tema=TEMA_AZUL, **kwargs):
-        super().__init__(**kwargs)
-
-        self.orientation = "vertical"
-        self.padding = 20
-        self.spacing = 10
-
-        col_fondo = tema[0]
-        col_texto = tema[1]
-        col_acento = tema[2]
-
-        label1 = Label(text="Mi etiqueta", color=col_texto)
-        boton1 = Button(text="Botón", color=col_texto, background_color=col_fondo)
-        self.add_widget(label1)
-        self.add_widget(boton1)
 
 class Inicio(BoxLayout):
     tema = ListProperty(TEMA_AZUL)
@@ -78,7 +81,7 @@ class Inicio(BoxLayout):
             temas_disponibles = [TEMA_VERDE, TEMA_AZUL, TEMA_ROJO]
             temas_disponibles.remove(self.tema)
             nuevo_tema = random.choice(temas_disponibles)
-            
+
         self.tema = nuevo_tema
         self.col_fondo = nuevo_tema[0]
         self.col_texto = nuevo_tema[1]
