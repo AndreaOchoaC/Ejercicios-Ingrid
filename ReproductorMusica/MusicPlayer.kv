@@ -1,7 +1,17 @@
 # Reproductor de música en Kivy
 # Diseño de interfaz 
+# from kivy.core.window import Window
+# from kivy.utils import get_color_from_hex
 
-<Inicio@BoxLayout>:
+<Inicio>:
+
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 0.8
+        Rectangle:
+            pos:self.pos
+            size:self.size
+
     orientation : 'vertical'
     spacing : 20
     padding : 10
@@ -9,9 +19,49 @@
     Label:
         text: "Videos:\n" + str(int(root.num_videos))
         color: root.col_fondo
+        font_size: 20
+        pos_hint: {"center_x": 0.5}
     Label:
         text: "Canciones:\n" + str(int(root.num_canciones))
         color: root.col_texto
+        font_size: 20
+        pos_hint: {"center_x": 0.5}
     Label:
         text: "Albumes:\n" + str(int(root.num_albumes))
         color: root.col_acento
+        font_size: 20
+        pos_hint: {"center_x": 0.5}
+
+    Button:
+        text: "Cambiar tema"
+        size_hint_y: None
+        size_hint_x: None
+        pos_hint: {"center_x": 0.5}
+        width: 100
+        height: 50
+        color: root.col_texto
+        background_color: 'white'
+        on_press: root.cambiar_tema(self)
+
+<DarkBL>:
+    orientation: "vertical"
+    spacing: 10
+    padding: 20
+
+    Label:
+        text: "Mi etiqueta"
+        color: root.col_texto
+
+    Button:
+        text: "Botón"
+        color: root.col_texto
+        background_color: root.col_fondo
+
+    Label:
+        text: "Otra etiqueta"
+        color: root.col_acento
+
+    Button:
+        text: "Otro botón"
+        color: root.col_acento
+        background_color: root.col_fondo
