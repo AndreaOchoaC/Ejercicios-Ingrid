@@ -10,9 +10,19 @@ from kivy.lang import Builder
 
 from kivy.core.audio import SoundLoader # para trabajar con audio
 
+#FOLDER_MUSICA = os.path.expanduser("~\\Music")  # Cambia esto a la ruta de tu carpeta de música
 
-#FOLDER_MUSICA = os.path.expanduser("~\\Música")  # Cambia esto a la ruta de tu carpeta de música
-FOLDER_MUSICA = "C:\\Users\\Dell\\Music"  # Ruta directa a la carpeta de música (en caso de que no funcione la anterior)
+#FOLDER_MUSICA = "C:\\Users\\Dell\\Music"  # Ruta directa a la carpeta de música (en caso de que no funcione la anterior)
+
+FOLDER_MUSICA = "C:\\Users\\Dell\\Music"
+
+
+class MusicApp(App):
+    def build(self):
+
+        self.label = Label(text="Reproductor de música")
+
+        return self.label
 
 class MusicPlayerApp(App):
     def build(self):
@@ -43,8 +53,9 @@ class MusicPlayerApp(App):
         found = False
 
         for file in os.listdir(FOLDER_MUSICA):
-            if file.endswith(".mp3") or file.endswith(".wav"):
+            if file.endswith(".mp3") or file.endswith(".wav"): 
                 found = True
+                print(f"Archivo de música encontrado: {file}")
 
                 # si encuentra un archivo de música, crea un botón para esa canción
                 btn = Button(
@@ -110,3 +121,5 @@ class MusicPlayerApp(App):
             self.label_selec.text = "No hay canción reproduciéndose."
 
 MusicPlayerApp().run()
+
+#MusicApp().run()

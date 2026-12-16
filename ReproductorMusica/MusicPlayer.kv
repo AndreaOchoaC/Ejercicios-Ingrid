@@ -32,16 +32,57 @@
         font_size: 20
         pos_hint: {"center_x": 0.5}
 
-    Button:
-        text: "Cambiar tema"
-        size_hint_y: None
-        size_hint_x: None
-        pos_hint: {"center_x": 0.5}
-        width: 100
-        height: 50
-        color: root.col_texto
-        background_color: 'white'
-        on_press: root.cambiar_tema(self)
+    BoxLayout:
+        orientation: 'horizontal'
+        padding: 10
+        spacing: 20
+
+        Button:
+            id: btn_tema_azul
+            text: "Tema azul"
+            size_hint_y: None
+            size_hint_x: None
+            pos_hint: {"center_x": 0.5}
+            width: 100
+            height: 50
+            color: root.col_acento
+            background_color: root.col_fondo
+            on_press: root.cambiar_azul(self)
+
+        Button:
+            id: btn_tema_verde
+            text: "Tema verde"
+            size_hint_y: None
+            size_hint_x: None
+            pos_hint: {"center_x": 0.5}
+            width: 100
+            height: 50
+            color: root.col_texto
+            background_color: root.col_fondo
+            on_press: root.cambiar_verde(self)
+
+        Button:
+            id: btn_tema_rojo
+            text: "Tema rojo"
+            size_hint_y: None
+            size_hint_x: None
+            pos_hint: {"center_x": 0.5}
+            width: 100
+            height: 50
+            color: root.col_fondo
+            background_color: root.col_texto
+            on_press: root.cambiar_rojo(self)
+
+        Button:
+            text: "Cambiar tema"
+            size_hint_y: None
+            size_hint_x: None
+            pos_hint: {"center_x": 0.5}
+            width: 100
+            height: 50
+            color: root.col_texto
+            background_color: 'white'
+            on_press: root.cambiar_tema(self)
 
 <DarkBL>:
     orientation: "vertical"
